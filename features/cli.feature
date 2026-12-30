@@ -17,3 +17,9 @@ Feature: Command Line Processing
     Then Exit code is zero
     And SVG is valid in "pic.svg"
 
+  Scenario: Explicit data output is retained
+    Given I have a Git repository in ./repo
+    When I run bin/tdx with "--data metrics.dat file://$(pwd)/repo pic.svg"
+    Then Exit code is zero
+    And SVG is valid in "pic.svg"
+    And Data is valid in "metrics.dat"
