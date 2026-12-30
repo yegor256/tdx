@@ -75,6 +75,15 @@ Then(/^SVG is valid in "([^"]+)"$/) do |path|
   raise "SVG is broken: #{xml}" if xml.xpath('/svg//path').empty?
 end
 
+Then(/^Data is valid in "([^"]+)"$/) do |path|
+  rows = File.readlines(path, chomp: true)
+  raise "Expected three metric rows, got #{rows.length}" unless rows.length == 3
+
+  rows.each do |row|
+    raise "Invalid metric row: #{row}" unless row.match?(/\A\d{4}-\d{2}-\d{2}T\S+ \d+ \d+ \d+ [0-9a-f]{40}\z/)
+  end
+end
+
 Then(/^Stdout is empty$/) do
   raise "STDOUT is not empty:\n#{@stdout}" unless @stdout == ''
 end

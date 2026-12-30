@@ -114,7 +114,7 @@ module TDX
       ]
       Exec.new("gnuplot -e '#{gpi.join('; ')}'").stdout
       FileUtils.rm_rf(path)
-      File.delete(dat)
+      File.delete(dat.path) unless @opts[:data]
       xml = File.read(svg)
       File.delete(svg)
       xml
